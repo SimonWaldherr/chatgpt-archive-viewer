@@ -1,6 +1,36 @@
 # ChatGPT Archive Viewer
 
-Turn a ChatGPT data export into a private, searchable, portable HTML archive. All processing happens locally in the browser; no conversation data is uploaded.
+Turn a ChatGPT data export into a private, searchable, portable archive. The original browser-only HTML viewer is joined by **cav**, a local Go CLI with full-text retrieval, optional real vector search, and cited context packs.
+
+## cav: local archive and knowledge CLI (4.0 alpha)
+
+The new CLI preserves originals, message branches, and revisions in a local SQLite workspace. Search with FTS5/BM25, use an explicitly configured Ollama model for semantic or hybrid retrieval, and inspect every result's source URI, content hash, and text range. Every operation is available from the CLI; a local read-only browser app, REST API, and stdio MCP make the same evidence accessible to people and coding agents.
+
+```sh
+CGO_ENABLED=0 go build ./cmd/cav
+./cav init ./my-archive.cav
+export CAV_WORKSPACE="$PWD/my-archive.cav"
+./cav import ./conversations.json
+./cav search '"full text" OR embeddings' --json
+./cav context build 'archive architecture' --max-tokens 12000
+./cav serve
+# Open http://127.0.0.1:7331
+```
+
+Build with Go 1.23 or newer. No Node runtime, external database, or model is needed for lexical search. Optional inference is disabled by `--offline`; remote inference requires an explicit opt-in. An embedding model and its generated index are required for semantic retrieval. Context budgets are conservative UTF-8 byte counts, not exact model token counts. This initial implementation uses exact vector scans and capped hybrid candidate sets; automatic sync, OCR, HNSW/reranking, and autonomous research are not implemented.
+
+The CLI also includes canonical JSON/JSONL and portable HTML export, backups/restore, projects/tags, source-backed proposed/verified memories, and a manually curated evidence graph. Codex and other agents can discover the exact contract with `./cav schema commands --json`, `./cav capabilities --json`, and `./cav docs agents`.
+
+- [Quickstart and import formats](docs/cli/getting-started.md)
+- [Complete CLI reference](docs/cli/reference.md)
+- [Retrieval semantics and limitations](docs/cli/retrieval.md)
+- [Architecture](docs/cli/architecture.md) and [privacy](docs/cli/privacy.md)
+- [Codex / agent guide](docs/cli/agents.md) and [repository agent instructions](AGENTS.md)
+- [Local REST API](docs/api.md) and [MCP stdio](docs/mcp.md)
+
+## Portable browser viewer
+
+The original tool below converts exports directly in the browser into a self-contained HTML reader. Its processing stays in your browser; conversation data is not uploaded by the tool. Its separate search language is documented in [docs/search.md](docs/search.md).
 
 ## ✨ Features
 

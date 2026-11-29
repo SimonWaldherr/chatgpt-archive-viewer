@@ -28,3 +28,15 @@ index-old.html
 
 # Cache
 .cache/
+
+# Native application and private workspaces
+/cav
+/cav.exe
+bin/
+dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.cav/
+.cav/
+*.cav.zip

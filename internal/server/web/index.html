@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Search your private conversation archive, with every result connected to its source.">
+  <title>CAV · Your knowledge archive</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#query">Skip to search</a>
+  <aside class="sidebar" aria-label="Archive navigation">
+    <a class="brand" href="/" aria-label="CAV home"><span class="brand-mark" aria-hidden="true">C</span><span>CAV<span class="brand-caption">Knowledge archive</span></span></a>
+    <div class="workspace-label"><span class="status-dot" aria-hidden="true"></span> Local workspace</div>
+    <nav aria-label="Views"><a class="nav-link active" href="/" aria-current="page"><span aria-hidden="true">⌕</span> Search archive</a></nav>
+    <section class="archive-stats" aria-labelledby="statsTitle"><h2 id="statsTitle">YOUR COLLECTION</h2><dl id="stats"><div><dt>Conversations</dt><dd>—</dd></div><div><dt>Messages</dt><dd>—</dd></div><div><dt>Indexed passages</dt><dd>—</dd></div></dl><button id="refreshStats" class="subtle" type="button">Refresh collection</button></section>
+    <section class="search-guide"><h2>Search your way</h2><p>Find a phrase, a decision, or the idea you remember.</p><p><code>"exact phrase"</code><br><code>from:user</code><br><code>has:code</code><br><code>created:2025</code></p><p class="small">Press <kbd>/</kbd> to search.</p></section>
+    <footer class="sidebar-footer"><span>Private by design</span><button id="theme" class="theme-toggle" aria-label="Toggle dark mode" type="button">◐</button></footer>
+  </aside>
+  <main>
+    <header class="page-header"><div><p class="eyebrow">Your history, connected</p><h1>Find what you know.</h1><p class="subtitle">Search across conversations. Go straight to the source.</p></div><span class="offline-label">Local archive</span></header>
+    <section class="search-section" aria-label="Search controls">
+      <form id="searchForm" role="search">
+        <div class="query-bar"><span class="search-symbol" aria-hidden="true">⌕</span><label class="sr-only" for="query">Search your archive</label><input id="query" name="q" type="search" placeholder="A phrase, an idea, a question…" autocomplete="off"><button class="primary" id="searchButton" type="submit">Search <span aria-hidden="true">↗</span></button></div>
+        <div class="filters"><label>Search <select id="mode" name="mode"><option value="lexical">Full text</option><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option></select></label><label>Author <select id="role" name="role"><option value="">Everyone</option><option value="user">My messages</option><option value="assistant">Assistant</option><option value="tool">Tool</option><option value="system">System</option></select></label><label>Branches <select id="branch" name="branch"><option value="active">Active path</option><option value="all">All branches</option></select></label><label>Source <select id="source" name="source"><option value="">All sources</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="markdown">Markdown</option><option value="text">Text</option></select></label><label class="project-label">Project <input id="project" name="project" placeholder="All projects" autocomplete="off"></label></div>
+      </form>
+      <p id="modeHint" class="mode-hint">Full-text search works offline and uses exact words and phrases.</p>
+    </section>
+    <section class="workbench" aria-label="Search workspace">
+      <div class="results-pane"><div class="results-heading"><h2 id="resultsTitle">Your archive</h2><span id="resultCount" aria-live="polite"></span></div><div id="notice" class="notice" role="status" hidden></div><div id="results" aria-busy="false"></div><div id="empty" class="empty-state" hidden><span class="empty-symbol" aria-hidden="true">⌕</span><h3 id="emptyTitle">Your archive is ready to explore.</h3><p id="emptyBody">Import a conversation export using the CLI, then refresh this page.</p></div><button id="loadMore" class="load-more" type="button" hidden>Show more results</button></div>
+      <aside id="sourcePane" class="source-pane" aria-label="Source reader"><div class="source-header"><span class="eyebrow">Source reader</span><button id="closeSource" class="subtle" type="button" hidden>Close ×</button></div><div id="sourceEmpty" class="source-empty"><span class="source-icon" aria-hidden="true">▤</span><h2>The full story is one click away.</h2><p>Select a passage to see its original message, surrounding conversation, and source reference.</p></div><div id="sourceContent" hidden><h2 id="sourceTitle"></h2><div id="sourceMeta" class="source-meta"></div><div id="sourceActions" class="source-actions"><button id="copySource" class="secondary" type="button">Copy reference</button><button id="openConversation" class="secondary" type="button">Read conversation</button></div><div id="sourceText" class="source-text"></div><details class="provenance"><summary>Source details</summary><dl id="sourceDetails"></dl></details></div></aside>
+    </section>
+    <section class="context-section"><div><h2>Bring the right context with you.</h2><p>Build a source-linked Markdown package from this search for your next task.</p></div><button id="buildContext" class="secondary" type="button">Build context package</button></section>
+    <section id="contextPanel" class="context-panel" aria-labelledby="contextTitle" hidden><div class="context-header"><h2 id="contextTitle">Context package</h2><div><button id="copyContext" class="secondary" type="button">Copy Markdown</button><button id="downloadContext" class="secondary" type="button">Download</button><button id="closeContext" class="subtle" type="button">Close ×</button></div></div><p id="contextMeta" class="small"></p><pre id="contextText"></pre></section>
+    <footer class="page-footer"><span>ChatGPT Archive Viewer · Personal Knowledge Engine</span><span>Search · Sources · Context</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

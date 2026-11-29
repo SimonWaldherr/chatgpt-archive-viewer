@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SimonWaldherr/chatgpt-archive-viewer/schemas/search.schema.json",
+  "title": "CAV 1.0 search",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "query",
+    "mode",
+    "total",
+    "offset",
+    "results",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "query": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "lexical",
+        "semantic",
+        "hybrid"
+      ]
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_offset": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "conversation_id",
+          "message_id",
+          "title",
+          "role",
+          "text",
+          "snippet",
+          "active",
+          "rank",
+          "scores",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "conversation_id": {
+            "type": "string"
+          },
+          "message_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scores": {
+            "type": "object",
+            "properties": {
+              "bm25": {
+                "type": "number"
+              },
+              "cosine": {
+                "type": "number"
+              },
+              "fusion": {
+                "type": "number"
+              },
+              "lexical_rank": {
+                "type": "number"
+              },
+              "semantic_rank": {
+                "type": "number"
+              }
+            }
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "uri",
+              "conversation_id",
+              "message_id",
+              "content_hash",
+              "provider",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "uri": {
+                "type": "string",
+                "pattern": "^cav://messages/"
+              },
+              "conversation_id": {
+                "type": "string"
+              },
+              "message_id": {
+                "type": "string"
+              },
+              "content_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "original_url": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
