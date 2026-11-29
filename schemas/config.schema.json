@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SimonWaldherr/chatgpt-archive-viewer/schemas/config.schema.json",
+  "title": "CAV 1.0 config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "base_url",
+    "embedding_model",
+    "chat_model",
+    "allow_remote",
+    "offline"
+  ],
+  "properties": {
+    "base_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "embedding_model": {
+      "type": "string"
+    },
+    "chat_model": {
+      "type": "string"
+    },
+    "allow_remote": {
+      "type": "boolean"
+    },
+    "offline": {
+      "type": "boolean"
+    }
+  }
+}

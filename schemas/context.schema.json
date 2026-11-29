@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SimonWaldherr/chatgpt-archive-viewer/schemas/context.schema.json",
+  "title": "CAV 1.0 context",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "query",
+    "estimated_tokens",
+    "max_tokens",
+    "tokenizer",
+    "items",
+    "markdown",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "query": {
+      "type": "string"
+    },
+    "estimated_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tokenizer": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "title",
+          "role",
+          "text",
+          "source"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "pattern": "^S[0-9]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "uri",
+              "conversation_id",
+              "message_id",
+              "content_hash",
+              "provider",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "uri": {
+                "type": "string",
+                "pattern": "^cav://messages/"
+              },
+              "conversation_id": {
+                "type": "string"
+              },
+              "message_id": {
+                "type": "string"
+              },
+              "content_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "original_url": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "markdown": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
