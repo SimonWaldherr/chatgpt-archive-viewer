@@ -30,6 +30,8 @@ index-old.html
 .cache/
 
 # Native application and private workspaces
+/cav
+/cav.exe
 bin/
 dist/
 *.sqlite
@@ -37,3 +39,4 @@ dist/
 *.sqlite-shm
 *.cav/
 .cav/
+*.cav.zip

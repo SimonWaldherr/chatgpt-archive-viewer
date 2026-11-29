@@ -8,7 +8,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/url"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -171,7 +170,7 @@ func (s *Store) Backup(ctx context.Context, destination string) error {
 	// VACUUM INTO writes only the new snapshot, but query_only also forbids that
 	// destination write. Use a separate source connection whose file is opened
 	// mode=ro, retaining the filesystem-level protection of the source archive.
-	u := url.URL{Scheme: "file", Path: filepath.Join(s.Path, "archive.sqlite")}
+	u := databaseURL(s.Path)
 	q := u.Query()
 	q.Set("mode", "ro")
 	q.Add("_pragma", "busy_timeout(10000)")

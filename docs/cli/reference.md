@@ -112,7 +112,7 @@ cav export --format html --output portable.html
 cav export --ids conv_FIRST,conv_SECOND --format json --output selected.json
 cav search 'tag:release' --json | jq -r '.results[].conversation_id' | sort -u | cav export --ids-from-stdin --format markdown --output release.md
 cav backup create archive.cav.zip
-cav restore archive.cav.zip ./archive-restored
+cav restore archive.cav.zip ./archive-restored.cav
 ```
 
 `jq` in the pipeline is optional external tooling, not a runtime dependency. Output files and backup archives must be new paths. Backups are not encrypted.

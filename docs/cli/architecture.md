@@ -21,6 +21,8 @@ The Go implementation uses a pure Go SQLite driver. The service interfaces are o
 
 The default path is `~/.cav`, overridden by `$CAV_WORKSPACE` or `--workspace`. A workspace contains `archive.sqlite`, `manifest.json`, optional `config.json`, and `originals/` files named by SHA-256 of their exact input bytes. SQLite may also create WAL and shared-memory coordination files. New workspace directories and sensitive files use private permissions where the platform honors them.
 
+Keep workspaces outside source repositories, or use a directory ending in `.cav` when working inside this checkout; that convention and `.cav.zip` backups are excluded by the repository’s `.gitignore`.
+
 The original input and its hash establish provenance. Canonical records are a normalized view of those sources; source-specific metadata and multimodal block references are retained where supported. Attachments referenced inside exports are not automatically downloaded, decoded, OCRed, or transcribed. Plaintext files are not encrypted by the application.
 
 ## Core records

@@ -124,7 +124,7 @@ func Open(path string, readOnly bool) (*Store, error) {
 	return &Store{DB: db, Path: full, ReadOnly: readOnly}, nil
 }
 func openDB(path string, readOnly bool) (*sql.DB, error) {
-	u := url.URL{Scheme: "file", Path: filepath.Join(path, "archive.sqlite")}
+	u := databaseURL(path)
 	q := u.Query()
 	q.Add("_pragma", "busy_timeout(10000)")
 	q.Add("_pragma", "foreign_keys(1)")
@@ -147,6 +147,18 @@ func openDB(path string, readOnly bool) (*sql.DB, error) {
 	}
 	return db, nil
 }
+
+// SQLite file URIs require forward slashes and /C:/ for Windows drive paths.
+// net/url alone escapes backslashes but does not convert a filesystem path.
+// https://www.sqlite.org/uri.html#the_uri_path
+func databaseURL(workspace string) url.URL {
+	filename := filepath.ToSlash(filepath.Join(workspace, "archive.sqlite"))
+	if len(filename) >= 2 && filename[1] == ':' {
+		filename = "/" + filename
+	}
+	return url.URL{Scheme: "file", Path: filename}
+}
+
 func (s *Store) Close() error { return s.DB.Close() }
 func (s *Store) writable() error {
 	if s.ReadOnly {

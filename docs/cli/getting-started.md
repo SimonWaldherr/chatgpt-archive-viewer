@@ -19,8 +19,8 @@ This produces `cav` in the current directory (`cav.exe` on Windows). SQLite is i
 ## Import and search locally
 
 ```sh
-cav init ./my-archive
-export CAV_WORKSPACE="$PWD/my-archive"
+cav init ./my-archive.cav
+export CAV_WORKSPACE="$PWD/my-archive.cav"
 
 cav import ./conversations.json --dry-run --json
 cav import ./conversations.json --json
@@ -29,7 +29,7 @@ cav search 'SQLite OR PostgreSQL' --mode lexical --json
 cav search '"full text" from:user branch:all' --json
 ```
 
-`CAV_WORKSPACE` selects a workspace for subsequent commands. Alternatively, supply `--workspace /absolute/path/my-archive` on each invocation. Without either, the default is `~/.cav`. `init PATH` requires a new or empty directory and creates a workspace, but does not change later commands' workspace selection.
+`CAV_WORKSPACE` selects a workspace for subsequent commands. Alternatively, supply `--workspace /absolute/path/my-archive.cav` on each invocation. Without either, the default is `~/.cav`. `init PATH` requires a new or empty directory and creates a workspace, but does not change later commands' workspace selection.
 
 Use the `message_id`, `conversation_id`, and `source.uri` returned by search to inspect evidence:
 
@@ -97,7 +97,7 @@ cav serve
 cav export --format html --output archive.html
 cav export --format json --output archive.json
 cav backup create archive-backup.cav.zip
-cav restore archive-backup.cav.zip ./restored-archive
+cav restore archive-backup.cav.zip ./restored-archive.cav
 
 cav --read-only --offline mcp serve --transport stdio
 ```

@@ -8,8 +8,8 @@ The new CLI preserves originals, message branches, and revisions in a local SQLi
 
 ```sh
 CGO_ENABLED=0 go build ./cmd/cav
-./cav init ./my-archive
-export CAV_WORKSPACE="$PWD/my-archive"
+./cav init ./my-archive.cav
+export CAV_WORKSPACE="$PWD/my-archive.cav"
 ./cav import ./conversations.json
 ./cav search '"full text" OR embeddings' --json
 ./cav context build 'archive architecture' --max-tokens 12000

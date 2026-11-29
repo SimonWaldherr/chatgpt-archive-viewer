@@ -46,6 +46,26 @@ func TestInitDoesNotOverwriteExistingManifest(t *testing.T) {
 	}
 }
 
+func TestWorkspacePathsPreserveUnicodeAndURIMetacharacters(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Archive #1 % café.cav")
+	store, err := archive.Init(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	importBundle(t, store, realisticBundle(t, 1748865700, "Escaped path evidence."))
+	if err = store.Close(); err != nil {
+		t.Fatal(err)
+	}
+	reader, err := archive.Open(path, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	if response := search(t, reader, `"Escaped path"`); response.Total != 1 {
+		t.Fatal("read-only URI did not reopen the same workspace")
+	}
+}
+
 func realisticBundle(t *testing.T, updated int64, activeText string) model.ImportBundle {
 	t.Helper()
 	message := func(id, parent, role, text string, created int64) map[string]any {
